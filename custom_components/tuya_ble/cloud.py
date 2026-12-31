@@ -9,20 +9,25 @@ from typing import Any, Iterable
 
 from homeassistant.const import CONF_ADDRESS, CONF_DEVICE_ID
 from homeassistant.core import HomeAssistant
-from homeassistant.components.tuya.const import (
-    CONF_ACCESS_ID,
-    CONF_ACCESS_SECRET,
-    CONF_APP_TYPE,
-    CONF_AUTH_TYPE,
-    CONF_COUNTRY_CODE,
-    CONF_ENDPOINT,
-    CONF_PASSWORD,
-    CONF_USERNAME,
-    DOMAIN as TUYA_DOMAIN,
-    TUYA_RESPONSE_RESULT,
-    TUYA_RESPONSE_SUCCESS,
-)
-from homeassistant.helpers.entity import DeviceInfo, EntityDescription
+CONF_ACCESS_ID = "access_id"
+CONF_ACCESS_SECRET = "access_secret"
+CONF_APP_TYPE = "app_type"
+CONF_AUTH_TYPE = "auth_type"
+CONF_COUNTRY_CODE = "country_code"
+CONF_ENDPOINT = "endpoint"
+CONF_PASSWORD = "password"
+CONF_USERNAME = "username"
+SMARTLIFE_APP = "smartlife"
+TUYA_SMART_APP = "tuyaSmart"
+TUYA_RESPONSE_CODE = "code"
+TUYA_RESPONSE_MSG = "msg"
+TUYA_RESPONSE_SUCCESS = "success"
+
+from collections import namedtuple
+Country = namedtuple("Country", ["name", "country_code", "endpoint"])
+TUYA_COUNTRIES = [
+    Country("Netherlands", "31", "https://openapi.tuyaeu.com")
+]from homeassistant.helpers.entity import DeviceInfo, EntityDescription
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
     DataUpdateCoordinator,

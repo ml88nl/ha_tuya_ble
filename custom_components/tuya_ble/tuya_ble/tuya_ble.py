@@ -265,8 +265,12 @@ class TuyaBLEDevice:
 
     async def initialize(self) -> None:
         _LOGGER.debug("%s: Initializing", self.address)
-        if await self._update_device_info():
-            self._decode_advertisement_data()
+        self._decode_advertisement_data()
+        if self._uuid:
+            if await self._update_device_info():
+                _LOGGER.debug("%s: Device information loaded", self.address)
+        else:
+            _LOGGER.debug("%s: UUID not available in advertisement", self.address)
             
     def _build_pairing_request(self) -> bytes:
         result = bytearray()

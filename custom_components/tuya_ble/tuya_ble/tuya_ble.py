@@ -360,10 +360,7 @@ class TuyaBLEDevice:
 
     @property
     def uuid(self) -> str:
-        if self._device_info is not None:
-            return self._device_info.uuid
-        else:
-            return ""
+        return self._uuid or ""
 
     @property
     def local_key(self) -> str:

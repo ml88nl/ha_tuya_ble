@@ -27,7 +27,8 @@ from collections import namedtuple
 Country = namedtuple("Country", ["name", "country_code", "endpoint"])
 TUYA_COUNTRIES = [
     Country("Netherlands", "31", "https://openapi.tuyaeu.com")
-]from homeassistant.helpers.entity import DeviceInfo, EntityDescription
+]
+from homeassistant.helpers.entity import DeviceInfo, EntityDescription
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
     DataUpdateCoordinator,
